@@ -1,3 +1,4 @@
+var importHelper = require('./import-helper');
 var getNonceHelperPath = require.resolve('./helper-getNonce');
 
 module.exports = function transform (a, b) {
@@ -5,7 +6,6 @@ module.exports = function transform (a, b) {
 };
 
 function transformMarko5 (tag, t) {
-  var utils = require('@marko/babel-utils');
   var attrs = tag.get('attributes');
 
   for (var i = attrs.length; i--;) {
@@ -16,7 +16,7 @@ function transformMarko5 (tag, t) {
         t.markoAttribute(
           'nonce',
           t.callExpression(
-            utils.importDefault(tag.hub.file, getNonceHelperPath, 'lassoGetNonce'),
+            importHelper(tag.hub.file, t, getNonceHelperPath, 'lassoGetNonce'),
             [t.identifier('out')]
           )
         )
