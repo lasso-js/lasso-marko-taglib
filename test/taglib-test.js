@@ -84,6 +84,8 @@ describe('lasso/taglib', function () {
           }
 
           html = html.replace(/\$\d+\.\d+\.\d+/g, '$*');
+          // A script holds this package's version, so its hash changes with each release.
+          html = html.replace(/(\/static\/taglib-[\w-]+-)[0-9a-f]{8}\.js/g, '$1*.js');
           html = replaceMarkoInit(html);
 
           try {

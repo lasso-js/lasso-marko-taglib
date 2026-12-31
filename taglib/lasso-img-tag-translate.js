@@ -1,3 +1,4 @@
+var importHelper = require('./import-helper');
 var getImageInfoHelperPath = require.resolve('./helper-getImageInfo');
 
 module.exports = function translate (a, b) {
@@ -10,7 +11,6 @@ function translateMarko5 (tag, t) {
   }
 
   var file = tag.hub.file;
-  var utils = require('@marko/babel-utils');
   var srcValue = getAttrValue('src');
   tag.node.lassoTranslated = true;
 
@@ -26,9 +26,10 @@ function translateMarko5 (tag, t) {
       .buildCodeFrameError('<lasso-img> does not support body content.');
   }
 
-  var src = utils.resolveRelativePath(file, srcValue.node.value);
-  var getImageInfoVar = utils.importDefault(
+  var src = srcValue.node.value;
+  var getImageInfoVar = importHelper(
     file,
+    t,
     getImageInfoHelperPath,
     'lassoGetImageInfo'
   );
